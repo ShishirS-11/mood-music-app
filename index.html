@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTune - AI-Powered Music Recommendation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="url(#gradient)" stroke-width="2"/>
+                    <path d="M15 14 L15 26 L25 20 Z" fill="url(#gradient)"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>MoodTune</span>
+            </div>
+            <p class="tagline">Your emotions, your music</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Welcome Screen -->
+            <section id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <h1 class="title">Discover Music That Matches Your Mood</h1>
+                    <p class="subtitle">Using AI-powered facial emotion recognition and personalized questions, we'll curate the perfect playlist for you.</p>
+                    <button class="btn-primary" id="start-btn">
+                        <span>Start Your Journey</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 4 L13 10 L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 2: Camera Detection -->
+            <section id="camera-screen" class="screen">
+                <div class="camera-content">
+                    <h2 class="section-title">Let's Analyze Your Mood</h2>
+                    <p class="section-subtitle">Position your face in the frame and smile!</p>
+                    
+                    <div class="camera-container">
+                        <video id="video" autoplay muted playsinline></video>
+                        <canvas id="canvas"></canvas>
+                        <div id="emotion-overlay" class="emotion-overlay"></div>
+                        <div class="camera-frame"></div>
+                    </div>
+                    
+                    <div id="emotion-result" class="emotion-result"></div>
+                    
+                    <div class="camera-controls">
+                        <button class="btn-secondary" id="retake-btn">Retake</button>
+                        <button class="btn-primary" id="capture-btn">Capture Mood</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Questions -->
+            <section id="questions-screen" class="screen">
+                <div class="questions-content">
+                    <h2 class="section-title">Tell Us More About Your Mood</h2>
+                    <p class="section-subtitle">Help us refine your perfect playlist</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    
+                    <div class="question-container" id="question-container">
+                        <!-- Questions will be dynamically loaded here -->
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="btn-secondary" id="prev-btn" disabled>Previous</button>
+                        <button class="btn-primary" id="next-btn">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Loading/Analysis -->
+            <section id="loading-screen" class="screen">
+                <div class="loading-content">
+                    <div class="loader">
+                        <div class="music-bars">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+                    </div>
+                    <h2 class="loading-title">Crafting Your Perfect Playlist...</h2>
+                    <p class="loading-subtitle" id="loading-text">Analyzing your emotional state</p>
+                </div>
+            </section>
+
+            <!-- Step 5: Results -->
+            <section id="results-screen" class="screen">
+                <div class="results-content">
+                    <h2 class="section-title">Your Personalized Playlist</h2>
+                    <div class="mood-summary" id="mood-summary"></div>
+                    
+                    <!-- Integrated Music Player -->
+                    <div class="music-player" id="music-player">
+                        <div class="player-header">
+                            <div class="now-playing-info">
+                                <img id="player-image" src="" alt="Album Art" class="player-album-art">
+                                <div class="player-text">
+                                    <div class="player-track-name" id="player-track-name">Select a track to play</div>
+                                    <div class="player-artist-name" id="player-artist-name">-</div>
+                                </div>
+                            </div>
+                            <button class="player-close" id="player-close">✕</button>
+                        </div>
+                        
+                        <div class="player-progress">
+                            <span class="time-current" id="time-current">0:00</span>
+                            <div class="progress-track" id="progress-track">
+                                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                                <div class="progress-handle" id="progress-handle"></div>
+                            </div>
+                            <span class="time-total" id="time-total">0:00</span>
+                        </div>
+                        
+                        <div class="player-controls">
+                            <button class="control-btn" id="prev-track-btn" title="Previous">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M19 5L8 12L19 19V5Z" fill="currentColor"/>
+                                    <rect x="5" y="5" width="2" height="14" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            
+                            <button class="control-btn play-btn" id="play-pause-btn" title="Play">
+                                <svg id="play-icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                                </svg>
+                                <svg id="pause-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" style="display: none;">
+                                    <rect x="6" y="4" width="4" height="16" fill="currentColor"/>
+                                    <rect x="14" y="4" width="4" height="16" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            
+                            <button class="control-btn" id="next-track-btn" title="Next">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 19L16 12L5 5V19Z" fill="currentColor"/>
+                                    <rect x="17" y="5" width="2" height="14" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            
+                            <div class="volume-control">
+                                <button class="control-btn volume-btn" id="volume-btn" title="Volume">
+                                    <svg id="volume-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M3 9V15H7L12 20V4L7 9H3Z" fill="currentColor"/>
+                                        <path d="M15.54 8.46C16.4774 9.39764 17.0039 10.6692 17.0039 11.995C17.0039 13.3208 16.4774 14.5924 15.54 15.53" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M18.07 5.93C19.9447 7.80528 20.9979 10.3455 20.9979 13C20.9979 15.6545 19.9447 18.1947 18.07 20.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <svg id="mute-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+                                        <path d="M3 9V15H7L12 20V4L7 9H3Z" fill="currentColor"/>
+                                        <line x1="17" y1="8" x2="22" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="22" y1="8" x2="17" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                                <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                        
+                        <audio id="audio-player" preload="metadata"></audio>
+                    </div>
+                    
+                    <div class="playlist-container" id="playlist-container">
+                        <!-- Playlist will be loaded here -->
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn-secondary" id="restart-btn">Start Over</button>
+                        <button class="btn-primary" id="spotify-btn">Open in Spotify</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by AI & Spotify API</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
